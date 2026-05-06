@@ -1,0 +1,13 @@
+{
+  "name": "spine-care-physiotherapy",
+  "version": "1.0.0",
+  "description": "Spine Care Physiotherapy Quetta",
+  "main": "index.html",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');const path=require('path');const root=process.cwd();const out=path.join(root,'public');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});const keep=new Set(['.html','.jpg','.jpeg','.webp','.pdf']);for(const name of fs.readdirSync(root)){if(name==='public'||name==='node_modules'||name.startsWith('.')) continue;const src=path.join(root,name);const stat=fs.statSync(src);if(stat.isDirectory()){if(['assets','components','css','js'].includes(name)) fs.cpSync(src,path.join(out,name),{recursive:true});continue;}if(keep.has(path.extname(name).toLowerCase())) fs.copyFileSync(src,path.join(out,name));}\"",
+    "start": "echo \"No start script needed\""
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}
